@@ -1,0 +1,51 @@
+# Spec-Kit Configuration for Todo Application
+
+version: 1.0
+
+project:
+  name: "Todo Full-Stack Web Application"
+  description: "A multi-user todo application with authentication and data persistence"
+  technology_stack:
+    - "Next.js 16+"
+    - "FastAPI"
+    - "SQLModel"
+    - "PostgreSQL"
+    - "Better Auth"
+    - "TypeScript"
+    - "Tailwind CSS"
+
+directories:
+  specs: "./specs"
+  frontend: "./frontend"
+  backend: "./backend"
+  contracts: "./specs/api/contracts"
+
+artifacts:
+  - name: "architecture_diagram"
+    path: "./specs/architecture.md"
+    format: "markdown"
+  - name: "feature_specs"
+    path: "./specs/features/"
+    format: "markdown"
+  - name: "api_contracts"
+    path: "./specs/api/rest-endpoints.md"
+    format: "markdown"
+  - name: "database_schema"
+    path: "./specs/database/schema.md"
+    format: "markdown"
+
+workflows:
+  development:
+    - "spec_first"
+    - "implement_from_spec"
+    - "validate_against_spec"
+  testing:
+    - "unit_tests"
+    - "integration_tests"
+    - "end_to_end_tests"
+
+conventions:
+  commit_messages: "Follow conventional commits with spec references"
+  code_style: "Follow prettier and eslint standards"
+  naming: "Use camelCase for JS/TS, snake_case for Python"
+  documentation: "Document all public APIs and components"

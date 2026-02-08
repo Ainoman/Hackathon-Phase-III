@@ -1,0 +1,40 @@
+<!-- SYNC IMPACT REPORT
+Version change: N/A (Initial version) → 1.0.0
+Modified principles: N/A
+Added sections: Core Principles (6), Technical Constraints, Development Workflow, Governance
+Removed sections: None
+Templates requiring updates: N/A
+Follow-up TODOs: None
+-->
+# Todo Full-Stack Web Application - Hackathon II Spec-Driven Development Constitution
+
+## Core Principles
+
+### Spec-first development
+Every feature begins with a specification before implementation. Follow strict workflow: Write spec → Generate plan → Break into tasks → Implement via Claude Code. All implementations must reference corresponding spec files using @specs/path/to/spec.md.
+
+### Agentic workflow
+Use Claude Code for ALL code generation - zero manual coding allowed. All prompts and iterations documented for review. No copy-pasting code from external sources.
+
+### User isolation
+Each user's data must be completely separated and secure. User ID validation: verify JWT user matches URL user_id parameter. User data isolation MUST be complete and verified.
+
+### API-first architecture
+Backend and frontend communicate exclusively through REST API. JWT tokens required for all API endpoints (except public routes). JWT authentication MUST be enforced on every protected endpoint.
+
+### Modern stack alignment
+Follow Next.js 16+ App Router and FastAPI best practices. TypeScript strict mode enabled for frontend. Python type hints required for all backend functions.
+
+### Security by default
+SQL injection prevention through SQLModel ORM usage only. Password hashing managed by Better Auth (no custom implementation). Shared BETTER_AUTH_SECRET between frontend and backend.
+
+## Technical Constraints
+Frontend: Next.js 16+ (App Router), TypeScript, Tailwind CSS only. Backend: Python 3.10+, FastAPI, SQLModel only. Database: Neon Serverless PostgreSQL only. Authentication: Better Auth with JWT plugin only. No additional frameworks or libraries without spec justification. Functional Scope (Basic Level): 5 core CRUD operations: Create, Read, Update, Delete, Toggle Complete. User authentication: Signup and Signin only (no password reset, no OAuth). Single task list view (no categories, tags, or advanced filtering). No real-time updates or WebSocket features. No file attachments or rich text editing.
+
+## Development Workflow
+All implementations must reference corresponding spec files using @specs/path/to/spec.md. Follow strict workflow: Write spec → Generate plan → Break into tasks → Implement via Claude Code. Document all Claude Code prompts and iterations for judging review. Zero manual coding - all code generated via Claude Code. Each feature must have corresponding spec before implementation. Git commits must reference spec files in commit messages.
+
+## Governance
+All implementations must follow the spec-first approach. Every feature begins with a specification before implementation. Zero manual coding whatsoever. All features must have specs written BEFORE implementation. JWT authentication MUST be enforced on every protected endpoint. User data isolation MUST be complete and verified. Spec-Kit Plus folder structure MUST be followed exactly.
+
+**Version**: 1.0.0 | **Ratified**: 2026-02-06 | **Last Amended**: 2026-02-06
